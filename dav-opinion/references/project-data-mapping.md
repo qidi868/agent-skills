@@ -43,12 +43,21 @@
 | `price_ref` | 关键价位 | “关键价位”短行展示 |
 | `confidence` | 抽取置信度 | 一般不放正文，可在需要时写成“抽取置信度较高/中等” |
 
+## Markdown 输出映射
+
+- 封面式标题区：使用 `date`、`generated_at`、`summary_count`、`failed_count`、`processing_count`、`queued_count` 生成紧凑元信息条。
+- 编者导语：优先使用 `one_line_summary` 一句概括整份日报的主线判断。
+- 市场脉络：从 `summary`、`run_status`、`is_complete`、`consensus`、`differences` 中提炼 3 到 5 条短块，不必保留表格形态。
+- 焦点观点：从 `summary` 中挑选信息最完整、最值得先读的记录，优先同时具备 `core_view`、`core_logic`、`suggestion`、`price_ref` 的内容。
+- 大V直播明细：按大V聚合记录，保留 `source_scene` 的直播语境，并把 `core_view`、`core_logic`、`bullish_sectors`、`bullish_stocks`、`suggestion`、`price_ref` 改写成短块式成稿。
+
 ## HTML 浏览版映射
 
-- 页面头部：使用 `date`、`generated_at`、`summary_count`、`failed_count`、`processing_count`、`queued_count` 生成标题区和样本概况。
+- 页面头部：使用 `date`、`generated_at`、`summary_count`、`failed_count`、`processing_count`、`queued_count` 生成头图式标题区和样本概况。
 - 状态提示：综合 `run_status`、`is_complete`、`processing_count`、`queued_count`、`failed_items` 输出一句简短提示，例如“数据已完成”或“部分来源尚未完成整理”。
-- Top 观点：从 `summary` 中挑选信息密度更高的记录，优先展示同时具备 `core_view`、`core_logic`、`suggestion`、`price_ref` 等字段的内容。
-- 可展开明细：按大V聚合 `summary` 记录，每个卡片展示大V名称、场景、内容类型、市场态度、核心观点、逻辑依据、关注方向、操作提示、关键价位。
+- 市场脉络区：从 `summary`、`consensus`、`differences` 与状态字段中提炼短块式脉络卡，而不是复刻传统大表格。
+- 焦点观点：从 `summary` 中挑选信息密度更高的记录，优先展示同时具备 `core_view`、`core_logic`、`suggestion`、`price_ref` 等字段的内容，卡片阅读顺序为结论在前。
+- 可展开明细：按大V聚合 `summary` 记录，每个卡片在未展开状态下先展示大V名称、直播场景、内容类型、市场态度、核心观点与简要操作提示；展开后再展示逻辑依据、关注方向、关键价位等细节。
 - 快速导航：可按主题或按大V生成锚点链接，但只保留一种主阅读结构，避免重复展开同一批内容。
 - 写作时优先保留直播场景语境，不将直播中的时点性表达改写成脱离场景的泛化结论。
 
