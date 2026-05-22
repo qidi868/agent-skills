@@ -1,11 +1,11 @@
 # 报告模板
 
-默认同时生成 Markdown 主稿与 HTML 浏览版。Markdown 负责即时阅读与转发，HTML 负责长内容浏览与快速定位。
+默认同时生成 Markdown 主稿与 HTML 浏览版。Markdown 负责即时阅读与转发，HTML 负责长内容浏览与快速定位。本模板仅用于昨日（`T-1`）财经大V直播内容。
 
 ## 标准日报 Markdown 模板
 
 ```md
-# 昨日大V观点日报 | {{date}}
+# 昨日财经大V直播日报 | {{date}}
 
 更新时间：{{generated_at}}  
 样本概况：共整理 {{summary_count}} 条观点，失败 {{failed_count}} 条，处理中 {{processing_count}} 条，排队中 {{queued_count}} 条。  
@@ -56,7 +56,7 @@
 
 ---
 
-以上内容为昨日大V公开观点整理，不构成投资建议。
+以上内容为昨日财经大V直播观点整理，不构成投资建议。
 ```
 
 ## HTML 浏览版模板
@@ -67,7 +67,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>昨日大V观点日报 | {{date}}</title>
+    <title>昨日财经大V直播日报 | {{date}}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -451,7 +451,7 @@
       <section class="hero" id="top">
         <div class="hero-top">
           <div>
-            <div class="hero-label">昨日大V观点日报</div>
+            <div class="hero-label">昨日财经大V直播日报</div>
             <h1>{{date}}</h1>
           </div>
           <a class="download-btn" href="#" onclick="downloadCurrentHtml(event)">
@@ -508,7 +508,7 @@
       <section class="panel" id="details">
         <div class="panel-title">大V明细</div>
         {{detail_cards}}
-        <p class="disclaimer">以上内容为昨日大V公开观点整理，不构成投资建议。</p>
+        <p class="disclaimer">以上内容为昨日财经大V直播观点整理，不构成投资建议。</p>
       </section>
 
     </main>
