@@ -1,0 +1,54 @@
+# 项目数据映射
+
+本 skill 在当前项目中优先面向 `GET /api/v1/daily_summary?date=YYYY-MM-DD` 的返回结果进行写作。
+
+## 接口地址说明
+
+当前 skill 使用日报查询接口：
+- `GET https://next.yueniuzq.com/dvapi/api/v1/daily_summary?date=YYYY-MM-DD`
+
+## 顶层字段
+
+| 字段 | 含义 | 写作建议 |
+| --- | --- | --- |
+| `date` | 目标日期 | 必须写入标题或前言，使用绝对日期 |
+| `generated_at` | 生成时间 | 放在标题下方的元信息里 |
+| `run_status` | 本次日报任务状态 | 仅写成头部或摘要区的简短状态提示 |
+| `is_complete` | 是否已经完成 | 若为 `false`，必须提示“数据未完全就绪” |
+| `summary_count` | 成功整理出的观点条数 | 放入样本概况 |
+| `failed_count` | 失败条数 | 放入样本概况，可用于生成简短状态提示 |
+| `processing_count` | 处理中条数 | 非零时提示仍在处理中 |
+| `queued_count` | 排队中条数 | 非零时提示仍有任务排队 |
+| `summary` | 观点明细列表 | 正文主要内容来源 |
+| `failed_items` | 失败明细 | 只用于生成一句状态提示，不进入正文主体 |
+
+## `summary` 单条记录字段
+
+| 字段 | 含义 | 排版映射 |
+| --- | --- | --- |
+| `influencer_name` | 大V名称 | 观点卡片标题 |
+| `influencer_id` | 大V ID | 非必要时不展示 |
+| `source_scene` | 来源场景 | 卡片副标题，如“盘中直播” |
+| `content_type` | 内容类型 | 用于主题归类 |
+| `market_stance` | 市场立场 | 进入速览表 |
+| `core_view` | 核心观点 | 卡片主体第一段 |
+| `core_logic` | 核心逻辑 | 卡片主体第二段 |
+| `bullish_sectors` | 看好板块 | “关注方向”短行展示 |
+| `bullish_stocks` | 看好个股 | 与板块并列展示，格式为“名称(代码)” |
+| `suggestion` | 操作建议 | “操作提示”短行展示 |
+| `price_ref` | 关键价位 | “关键价位”短行展示 |
+| `confidence` | 抽取置信度 | 一般不放正文，可在需要时写成“抽取置信度较高/中等” |
+
+## HTML 浏览版映射
+
+- 页面头部：使用 `date`、`generated_at`、`summary_count`、`failed_count`、`processing_count`、`queued_count` 生成标题区和样本概况。
+- 状态提示：综合 `run_status`、`is_complete`、`processing_count`、`queued_count`、`failed_items` 输出一句简短提示，例如“数据已完成”或“部分来源尚未完成整理”。
+- Top 观点：从 `summary` 中挑选信息密度更高的记录，优先展示同时具备 `core_view`、`core_logic`、`suggestion`、`price_ref` 等字段的内容。
+- 可展开明细：按大V聚合 `summary` 记录，每个卡片展示大V名称、场景、内容类型、市场态度、核心观点、逻辑依据、关注方向、操作提示、关键价位。
+- 快速导航：可按主题或按大V生成锚点链接，但只保留一种主阅读结构，避免重复展开同一批内容。
+
+## 共识与分歧提炼规则
+
+- 两位及以上大V对同一方向表达相近判断时，才提炼为“共识”。
+- 仅一人提及的方向，默认保留在个人观点中，不上升为“市场共识”。
+- “共识”只总结显性内容，不做跨观点脑补。
