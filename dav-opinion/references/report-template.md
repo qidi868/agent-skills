@@ -45,7 +45,7 @@
 
 - `{{market_pulse_blocks}}` 建议使用 3 到 5 条短块，概括市场主线、交易偏好、分歧方向与状态提示，不再用大表格作为主视觉。
 - `{{top_highlight_blocks}}` 建议优先展示 2 到 4 条最具信息密度的焦点观点，每条使用“标题 + 结论 + 依据 + 操作提示”四段式短块。
-- `{{detail_sections}}` 默认按大V分组，每位大V用一个紧凑小节展示；小节内优先保留直播场景标签、核心结论、逻辑依据、关注方向与关键价位。
+- `{{detail_sections}}` 默认按大V分组，每位大V用一个紧凑小节展示；小节内优先保留直播场景标签、核心结论、逻辑依据、关注方向与大盘观察位。
 
 推荐写法：
 
@@ -71,9 +71,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>昨日财经大V直播日报 | {{date}}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       :root {
         --page-bg: #f2eee6;
@@ -111,7 +108,7 @@
 
       body {
         margin: 0;
-        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
         font-size: 15px;
         line-height: 1.72;
         color: var(--ink);
@@ -217,7 +214,7 @@
       .hero h1 {
         margin: 0;
         max-width: 700px;
-        font-family: "Noto Serif SC", serif;
+        font-family: "Songti SC", "SimSun", "STSong", serif;
         font-size: 38px;
         line-height: 1.18;
         letter-spacing: -0.02em;
@@ -250,7 +247,7 @@
 
       .hero-side-value {
         margin-top: 8px;
-        font-family: "Noto Serif SC", serif;
+        font-family: "Songti SC", "SimSun", "STSong", serif;
         font-size: 18px;
         line-height: 1.4;
         color: #fff8ef;
@@ -286,7 +283,6 @@
         flex-wrap: wrap;
       }
 
-      .download-btn,
       .jump-btn {
         display: inline-flex;
         align-items: center;
@@ -299,20 +295,12 @@
         transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
       }
 
-      .download-btn {
-        color: #1f1a16;
-        background: linear-gradient(180deg, #f4deba 0%, #e4c18b 100%);
-        border: 1px solid rgba(255,255,255,0.18);
-        box-shadow: 0 8px 18px rgba(16, 12, 8, 0.18);
-      }
-
       .jump-btn {
         color: rgba(246, 241, 232, 0.92);
         background: rgba(255,255,255,0.04);
         border: 1px solid rgba(255,255,255,0.14);
       }
 
-      .download-btn:hover,
       .jump-btn:hover {
         transform: translateY(-1px);
       }
@@ -359,7 +347,7 @@
 
       .section-title {
         margin: 0;
-        font-family: "Noto Serif SC", serif;
+        font-family: "Songti SC", "SimSun", "STSong", serif;
         font-size: 24px;
         line-height: 1.22;
         color: var(--ink);
@@ -389,7 +377,7 @@
 
       .lead-card p {
         margin: 0;
-        font-family: "Noto Serif SC", serif;
+        font-family: "Songti SC", "SimSun", "STSong", serif;
         font-size: 20px;
         line-height: 1.8;
         color: var(--ink);
@@ -497,7 +485,7 @@
 
       .spotlight-name {
         margin-top: 6px;
-        font-family: "Noto Serif SC", serif;
+        font-family: "Songti SC", "SimSun", "STSong", serif;
         font-size: 22px;
         line-height: 1.3;
       }
@@ -596,7 +584,7 @@
       }
 
       .dossier-name strong {
-        font-family: "Noto Serif SC", serif;
+        font-family: "Songti SC", "SimSun", "STSong", serif;
         font-size: 24px;
         line-height: 1.25;
       }
@@ -755,7 +743,7 @@
 
       .consensus-card h3 {
         margin: 0 0 8px;
-        font-family: "Noto Serif SC", serif;
+        font-family: "Songti SC", "SimSun", "STSong", serif;
         font-size: 22px;
       }
 
@@ -866,12 +854,6 @@
         </div>
 
         <div class="hero-actions">
-          <a class="download-btn" href="#" onclick="downloadCurrentHtml(event)">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 1v8M4 6l3 3 3-3M1 10v1.5A1.5 1.5 0 0 0 2.5 13h9A1.5 1.5 0 0 0 13 11.5V10"/>
-            </svg>
-            下载 HTML
-          </a>
           <a class="jump-btn" href="#spotlight">先看焦点观点</a>
           <a class="jump-btn" href="#dossiers">查看大V明细</a>
         </div>
@@ -971,21 +953,6 @@
       </section>
     </main>
 
-    <script>
-      function downloadCurrentHtml(event) {
-        event.preventDefault();
-        var html = "<!doctype html>\n" + document.documentElement.outerHTML;
-        var blob = new Blob([html], { type: "text/html;charset=utf-8" });
-        var url = URL.createObjectURL(blob);
-        var link = document.createElement("a");
-        link.href = url;
-        link.download = "daily_report_{{date}}.html";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-      }
-    </script>
   </body>
 </html>
 ```
@@ -1026,7 +993,7 @@
   </div>
 
   <div class="spotlight-block">
-    <span class="spotlight-label">关键价位</span>
+    <span class="spotlight-label">大盘观察位</span>
     <div class="spotlight-text">{{price_ref_or_none}}</div>
   </div>
 </article>
@@ -1080,14 +1047,14 @@
       </div>
       <div class="detail-card">
         <div class="field-label">关注方向</div>
-        <div class="field-value">{{bullish_sectors_or_stocks}}</div>
+        <div class="field-value">{{bullish_sectors_or_none}}</div>
       </div>
       <div class="detail-card">
         <div class="field-label">操作提示</div>
         <div class="field-value">{{suggestion_or_none}}</div>
       </div>
       <div class="detail-card">
-        <div class="field-label">关键价位</div>
+        <div class="field-label">大盘观察位</div>
         <div class="field-value">{{price_ref_or_none}}</div>
       </div>
     </div>
