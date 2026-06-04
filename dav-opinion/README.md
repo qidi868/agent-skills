@@ -65,7 +65,7 @@ cp -r dav-opinion/ ~/.claude/skills/dav-opinion/
 **Agent 行为：**
 
 1. 锁定日期为昨日（如 `2026-05-21`）
-2. 调用 `GET /api/v1/daily_summary?date=2026-05-21` 获取数据
+2. 调用 `GET /api/v1/daily_summary?date=2026-05-21&platform=xiaxiaobao` 获取数据
 3. 按工作流整理观点，在对话中直接返回 Markdown 格式日报
 
 ### 示例 2：保存为文件
