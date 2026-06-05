@@ -16,13 +16,13 @@
 | 字段 | 含义 | 写作建议 |
 | --- | --- | --- |
 | `date` | 目标日期 | 必须写入标题或前言，使用绝对日期 |
-| `generated_at` | 生成时间 | 放在标题下方的元信息里 |
+| `generated_at` | 生成时间 | 仅供内部留档或需要追溯时使用，默认不在成品稿首屏展示 |
 | `run_status` | 本次日报任务状态 | 仅写成头部或摘要区的简短状态提示 |
 | `is_complete` | 是否已经完成 | 若为 `false`，必须提示“数据未完全就绪” |
-| `summary_count` | 成功整理出的观点条数 | 放入样本概况 |
-| `failed_count` | 失败条数 | 放入样本概况，可用于生成简短状态提示 |
-| `processing_count` | 处理中条数 | 非零时提示仍在处理中 |
-| `queued_count` | 排队中条数 | 非零时提示仍有任务排队 |
+| `summary_count` | 成功整理出的观点条数 | 作为成品稿头部默认展示的样本概况 |
+| `failed_count` | 失败条数 | 仅用于判断是否需要生成一句简短状态提示，不直接展示 |
+| `processing_count` | 处理中条数 | 仅在非零时用于生成“仍在处理中”的提示，不直接展示 |
+| `queued_count` | 排队中条数 | 仅在非零时用于生成“仍有任务排队”的提示，不直接展示 |
 | `summary` | 观点明细列表 | 正文主要内容来源 |
 | `failed_items` | 失败明细 | 只用于生成一句状态提示，不进入正文主体 |
 
@@ -44,7 +44,7 @@
 
 ## Markdown 输出映射
 
-- 封面式标题区：使用 `date`、`generated_at`、`summary_count`、`failed_count`、`processing_count`、`queued_count` 生成紧凑元信息条。
+- 封面式标题区：使用 `date` 与 `summary_count` 生成成品稿式简洁元信息；仅在数据未完全就绪时额外补一句自然语言状态提示。
 - 编者导语：优先使用 `one_line_summary` 一句概括整份日报的主线判断。
 - 市场脉络：从 `summary`、`run_status`、`is_complete`、`consensus`、`differences` 中提炼 3 到 5 条短块，不必保留表格形态。
 - 焦点观点：从 `summary` 中挑选信息最完整、最值得先读的记录，优先同时具备 `core_view`、`core_logic`、`suggestion`、`price_ref` 的内容；其中 `price_ref` 仅解释为大盘或指数层面的观察位。
@@ -52,8 +52,8 @@
 
 ## HTML 浏览版映射
 
-- 页面头部：使用 `date`、`generated_at`、`summary_count`、`failed_count`、`processing_count`、`queued_count` 生成头图式标题区和样本概况。
-- 状态提示：综合 `run_status`、`is_complete`、`processing_count`、`queued_count`、`failed_items` 输出一句简短提示，例如“数据已完成”或“部分来源尚未完成整理”。
+- 页面头部：使用 `date`、`summary_count` 和 `one_line_summary` 生成成品稿式标题区与样本概况；不要把 `generated_at`、`failed_count`、`processing_count`、`queued_count` 直接展示在首屏。
+- 状态提示：综合 `run_status`、`is_complete`、`processing_count`、`queued_count`、`failed_items` 判断是否需要一句简短提示；仅在数据未完全就绪时显示，例如“部分来源尚未完成整理，本稿基于当前已完成样本生成”。
 - 市场脉络区：从 `summary`、`consensus`、`differences` 与状态字段中提炼短块式脉络卡，而不是复刻传统大表格。
 - 焦点观点：从 `summary` 中挑选信息密度更高的记录，优先展示同时具备 `core_view`、`core_logic`、`suggestion`、`price_ref` 等字段的内容，卡片阅读顺序为结论在前；其中 `price_ref` 仅用于展示大盘或指数层面的观察位。
 - 可展开明细：按大V聚合 `summary` 记录，每个卡片在未展开状态下先展示大V名称、直播场景、内容类型、市场态度、核心观点与简要操作提示；展开后再展示逻辑依据、关注方向、大盘观察位等细节。

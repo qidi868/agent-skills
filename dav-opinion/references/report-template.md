@@ -7,10 +7,9 @@
 ```md
 # 昨日财经大V直播日报 | {{date}}
 
-`更新时间 {{generated_at}}` · `样本 {{summary_count}} 条` · `失败 {{failed_count}}` · `处理中 {{processing_count}}` · `排队 {{queued_count}}`
+`样本 {{summary_count}} 条`
 
-> **状态提示**
-> {{status_hint}}
+{{status_hint_block}}
 
 ## 编者导语
 
@@ -845,12 +844,8 @@
         </div>
 
         <div class="hero-meta">
-          <span>更新时间：{{generated_at}}</span>
           <span>样本：{{summary_count}} 条</span>
-          <span>失败：{{failed_count}}</span>
-          <span>处理中：{{processing_count}}</span>
-          <span>排队：{{queued_count}}</span>
-          <span>{{status_hint}}</span>
+          <span>{{status_hint_inline}}</span>
         </div>
 
         <div class="hero-actions">
@@ -871,10 +866,7 @@
           <article class="lead-card">
             <p>{{one_line_summary}}</p>
           </article>
-          <aside class="lead-side">
-            <div class="lead-side-title">状态提示</div>
-            <div class="lead-side-body">{{status_hint}}</div>
-          </aside>
+          {{lead_side_optional}}
         </div>
       </section>
 
