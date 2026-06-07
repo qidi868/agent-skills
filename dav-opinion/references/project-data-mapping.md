@@ -1,13 +1,13 @@
 # 项目数据映射
 
-本 skill 在当前项目中优先面向 `GET /api/v1/daily_summary?date=YYYY-MM-DD` 的返回结果进行写作，当前仅用于昨日（`T-1`）财经大V直播内容整理。
+本 skill 在当前项目中优先面向 `GET /api/v1/daily_summary?date=YYYY-MM-DD&platform=skill-cn` 的返回结果进行写作，当前仅用于昨日（`T-1`）财经大V直播内容整理。
 
 如果用户明确要求"今日"/"今天"/"实时"大V观点，直接说明当前仅支持昨日内容，不请求当天数据。
 
 ## 接口地址说明
 
 当前 skill 使用日报查询接口：
-- `GET https://next.yueniuzq.com/dvapi/api/v1/daily_summary?date=YYYY-MM-DD`
+- `GET https://next.yueniuzq.com/dvapi/api/v1/daily_summary?date=YYYY-MM-DD&platform=skill-cn`
 
 默认将该接口视为当前项目内部已采集并整理的财经大V直播内容结果。此类数据源获取成本和结构化门槛较高，写作时应优先依赖该聚合结果，不将普通资讯或二手摘要等同处理。
 
